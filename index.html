@@ -1,0 +1,611 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>OXFORD COACHING CENTRE | Sahebganj, Bhagalpur</title>
+  <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #02050c;
+      --navy: #040c1f;
+      --navy-2: #0a1b3d;
+      --midnight: #06142e;
+      --blue: #1d4ed8;
+      --cyan: #38bdf8;
+      --gold: #facc15;
+      --amber: #f59e0b;
+      --red: #dc2626;
+      --white: #f8fafc;
+      --muted: #cbd5e1;
+      --green: #16a34a;
+      --border: rgba(250, 204, 21, 0.28);
+      --radius: 14px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--white);
+      overflow-x: hidden;
+      line-height: 1.5;
+    }
+
+    .svg-icon { width: 17px; height: 17px; flex-shrink: 0; display: inline-block; vertical-align: middle; }
+
+    /* Slim Header + Larger Clear Logo */
+    header {
+      position: sticky; top: 0; z-index: 1000;
+      background: rgba(4, 12, 31, 0.96); backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border); padding: 6px 4%; min-height: 62px;
+      display: flex; align-items: center; justify-content: space-between; gap: 10px;
+    }
+    .brand { display: flex; align-items: center; gap: 10px; text-decoration: none; color: var(--white); min-width: 0; }
+    .brand-logo {
+      width: auto;
+      max-width: 150px;
+      height: 48px;
+      border-radius: 8px;
+      object-fit: contain;
+      border: 1.5px solid var(--gold);
+      background: rgba(255, 255, 255, 0.04);
+      padding: 2px;
+      flex-shrink: 0;
+    }
+    .brand-name { font-family: 'Oswald', sans-serif; font-size: 1rem; font-weight: 700; letter-spacing: 0.6px; color: var(--gold); display: block; line-height: 1.1; white-space: nowrap; }
+    .brand small { font-size: 0.66rem; color: var(--muted); display: block; font-weight: 600; white-space: nowrap; }
+
+    nav { display: flex; align-items: center; gap: 14px; }
+    nav a { color: var(--white); text-decoration: none; font-size: 0.82rem; font-weight: 600; white-space: nowrap; }
+    nav a:hover { color: var(--cyan); }
+
+    .header-right { display: flex; align-items: center; gap: 6px; position: relative; flex-shrink: 0; }
+    .icon-btn { width: 36px; height: 36px; border-radius: 8px; border: 1px solid var(--border); background: rgba(255,255,255,0.07); color: var(--gold); font-size: 1.1rem; cursor: pointer; display: grid; place-items: center; }
+    .menu-btn { display: none; }
+
+    .three-dot-menu { position: absolute; top: 44px; right: 0; min-width: 205px; background: var(--midnight); border: 1px solid var(--gold); border-radius: 12px; padding: 6px; display: none; flex-direction: column; gap: 4px; z-index: 1200; }
+    .three-dot-menu.open { display: flex; }
+    .three-dot-menu button { background: none; border: none; color: var(--white); text-align: left; padding: 9px 12px; border-radius: 8px; font-size: 0.84rem; font-weight: 600; cursor: pointer; font-family: inherit; }
+    .three-dot-menu button:hover { background: rgba(250, 204, 21, 0.16); color: var(--gold); }
+
+    .mobile-nav { display: none; position: fixed; inset: 62px 0 auto 0; background: var(--midnight); border-bottom: 1.5px solid var(--gold); padding: 12px 4%; flex-direction: column; gap: 7px; z-index: 1100; }
+    .mobile-nav.open { display: flex; }
+    .mobile-nav a { color: var(--white); text-decoration: none; padding: 10px 13px; border-radius: 8px; background: rgba(255,255,255,0.05); border-left: 3px solid var(--gold); font-size: 0.88rem; font-weight: 600; }
+
+    .hero-wrap { padding: 18px 4% 24px; background: radial-gradient(circle at 50% 0%, rgba(29, 78, 216, 0.25), transparent 65%); }
+    .canvas {
+      position: relative; width: 100%; max-width: 1200px; margin: 0 auto; aspect-ratio: 16 / 9;
+      background: radial-gradient(circle at 76% 45%, rgba(255,196,0,0.16) 0%, transparent 45%), radial-gradient(circle at 20% 25%, rgba(29,78,216,0.28) 0%, transparent 55%), linear-gradient(135deg, #061024 0%, #030712 60%, #081226 100%);
+      overflow: hidden; border-radius: 14px; border: 2.5px solid rgba(255,255,255,0.88); box-shadow: 0 28px 65px rgba(0,0,0,0.9);
+      display: flex; align-items: flex-start; padding: 5.8% 5.2% 0;
+    }
+    .noise-grid { position: absolute; inset: 0; background-image: linear-gradient(rgba(255,255,255,0.03) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.03) 1px, transparent 1px); background-size: 38px 38px; mask-image: radial-gradient(circle at center, black 35%, transparent 90%); z-index: 1; }
+    .halo {
+      position: absolute; right: 2%; bottom: -10%; width: 48%; height: 104%;
+      background: radial-gradient(circle at 55% 48%, rgba(250,204,21,0.46) 0%, rgba(56,189,248,0.34) 40%, transparent 72%);
+      filter: blur(42px); z-index: 2; animation: pulseHalo 3.6s ease-in-out infinite alternate;
+    }
+    @keyframes pulseHalo { 0% { transform: scale(0.94); opacity: 0.78; } 100% { transform: scale(1.14); opacity: 1; } }
+
+    .content { position: relative; z-index: 5; width: 60%; display: flex; flex-direction: column; align-items: flex-start; }
+    .main-title-wrap { overflow: hidden; width: 100%; padding-right: 12px; }
+    .main-title { font-family: 'Oswald', sans-serif; font-size: clamp(20px, 4.1vw, 58px); font-weight: 700; line-height: 1.04; text-transform: uppercase; white-space: nowrap; background: linear-gradient(180deg, #ffffff 10%, #fde047 65%, #f59e0b 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; opacity: 0; filter: blur(8px); transform: translateY(28px); animation: revealUp 0.85s cubic-bezier(0.16,1,0.3,1) 0.1s forwards; }
+    .main-title .line-2 { display: block; font-size: 0.82em; letter-spacing: 3px; background: linear-gradient(180deg, #ffffff 25%, #cbd5e1 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+    .divider { width: 0; height: 3px; margin: 0.75vw 0; background: linear-gradient(90deg, #f59e0b, #fde047, transparent); border-radius: 2px; animation: expandLine 0.8s cubic-bezier(0.16,1,0.3,1) 0.55s forwards; }
+    @keyframes expandLine { to { width: 82%; } }
+    .sub-location { font-size: clamp(10px, 1.75vw, 24px); font-weight: 700; color: #e2e8f0; text-transform: uppercase; letter-spacing: clamp(1.5px, 0.35vw, 5px); margin-bottom: 1.3vw; opacity: 0; transform: translateX(-25px); animation: slideFade 0.8s ease 0.75s forwards; }
+    .sub-location span { color: var(--cyan); }
+
+    .badge-row { display: flex; flex-wrap: wrap; gap: 0.9vw; align-items: center; margin-bottom: 1.1vw; }
+    .class-pill { display: inline-flex; align-items: center; padding: 0.58vw 1.9vw; background: linear-gradient(90deg, #f59e0b 0%, #facc15 50%, #f59e0b 100%); background-size: 200% auto; color: #030712; font-size: clamp(11px, 1.95vw, 26px); font-weight: 800; letter-spacing: 1.6px; border-radius: 8px; box-shadow: 0 10px 28px rgba(245,158,11,0.4); opacity: 0; transform: scale(0.85) translateY(20px); animation: popIn 0.7s cubic-bezier(0.34,1.56,0.64,1) 1s forwards, goldShine 3.5s linear 1.7s infinite; }
+    .admission-pill { display: inline-flex; align-items: center; gap: 0.55vw; padding: 0.55vw 1.6vw; background: linear-gradient(135deg, #ef4444, #991b1b); border: 1.5px solid rgba(255,255,255,0.45); color: #fff; font-size: clamp(10px, 1.65vw, 22px); font-weight: 800; letter-spacing: 1.6px; border-radius: 8px; box-shadow: 0 8px 24px rgba(220,38,38,0.55); opacity: 0; transform: translateY(18px); animation: slideFadeY 0.75s ease 1.15s forwards, redPulse 2s ease-in-out 1.8s infinite; }
+    .live-dot { width: 9px; height: 9px; border-radius: 50%; background: var(--gold); box-shadow: 0 0 10px var(--gold); }
+    @keyframes redPulse { 0%, 100% { box-shadow: 0 8px 24px rgba(220,38,38,0.45); } 50% { box-shadow: 0 8px 32px rgba(239,68,68,0.88); } }
+    @keyframes goldShine { 0% { background-position: 0% center; } 100% { background-position: 200% center; } }
+
+    .phone-badge { display: inline-flex; align-items: center; gap: 0.6vw; padding: 0.45vw 1.4vw; background: rgba(15,23,42,0.82); border: 1.5px solid rgba(56,189,248,0.55); border-radius: 50px; color: #fff; font-size: clamp(10px, 1.65vw, 22px); font-weight: 800; opacity: 0; transform: translateY(20px); animation: slideFadeY 0.8s ease 1.25s forwards; }
+
+    .hero-img { position: absolute; right: 1.5%; bottom: 0; height: 98%; width: 46%; display: flex; justify-content: center; align-items: flex-end; z-index: 4; }
+    .hero-img img { max-height: 100%; max-width: 100%; object-fit: contain; filter: drop-shadow(0 0 28px rgba(250,204,21,0.45)) drop-shadow(-8px 0 24px rgba(56,189,248,0.4)); opacity: 0; transform: translateX(50px); animation: sirEnter 1s cubic-bezier(0.16,1,0.3,1) 0.25s forwards, sirFloat 4.5s ease-in-out 1.25s infinite alternate; }
+    .sir-badge { position: absolute; bottom: 5.5%; left: 50%; transform: translateX(-50%) translateY(28px); padding: 0.45vw 1.5vw; background: linear-gradient(135deg, rgba(6,16,36,0.92), rgba(15,23,42,0.95)); border: 1.5px solid rgba(250,204,21,0.72); border-radius: 50px; white-space: nowrap; z-index: 8; opacity: 0; animation: badgeRise 0.8s cubic-bezier(0.16,1,0.3,1) 1.4s forwards; }
+    .sir-badge-text { font-size: clamp(8px, 1.3vw, 18px); font-weight: 800; letter-spacing: 1.6px; color: #e2e8f0; }
+    .sir-badge-text span { color: var(--gold); }
+    .gloss { position: absolute; top: 0; left: -80%; width: 45%; height: 100%; background: linear-gradient(115deg, transparent 0%, rgba(255,255,255,0.08) 50%, transparent 100%); transform: skewX(-22deg); z-index: 6; pointer-events: none; animation: sweepGloss 6s ease-in-out 1.5s infinite; }
+    .bottom-strip { position: absolute; bottom: 0; left: 0; width: 100%; height: 5px; background: linear-gradient(90deg, #1d4ed8, #38bdf8, #facc15, #f59e0b); z-index: 9; }
+    .replay { position: absolute; bottom: 10px; right: 10px; padding: 4px 10px; background: rgba(255,255,255,0.14); color: #fff; border: 1px solid rgba(255,255,255,0.3); border-radius: 6px; font-size: 11px; cursor: pointer; z-index: 20; }
+    @keyframes revealUp { to { opacity: 1; filter: blur(0); transform: translateY(0); } }
+    @keyframes slideFade { to { opacity: 1; transform: translateX(0); } }
+    @keyframes slideFadeY { to { opacity: 1; transform: translateY(0); } }
+    @keyframes popIn { to { opacity: 1; transform: scale(1) translateY(0); } }
+    @keyframes badgeRise { to { opacity: 1; transform: translateX(-50%) translateY(0); } }
+    @keyframes sirEnter { to { opacity: 1; transform: translateX(0); } }
+    @keyframes sirFloat { 0% { transform: translateY(0); } 100% { transform: translateY(-9px); } }
+    @keyframes sweepGloss { 0% { left: -80%; } 35%, 100% { left: 150%; } }
+
+    section { padding: 36px 4%; max-width: 1200px; margin: 0 auto; }
+    .sec-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 16px; flex-wrap: wrap; }
+    .sec-title { font-family: 'Oswald', sans-serif; font-size: clamp(1.35rem, 2.6vw, 1.95rem); font-weight: 700; color: var(--gold); display: flex; align-items: center; gap: 9px; text-transform: uppercase; }
+    .sec-title::after { content: ''; width: 32px; height: 3px; background: var(--cyan); border-radius: 2px; }
+
+    .track { display: flex; gap: 14px; overflow-x: auto; scroll-snap-type: x mandatory; scroll-behavior: smooth; padding-bottom: 8px; scrollbar-width: none; }
+    .track::-webkit-scrollbar { display: none; }
+    .card-16-9 { flex: 0 0 84%; max-width: 380px; aspect-ratio: 16/9; border-radius: var(--radius); overflow: hidden; scroll-snap-align: start; border: 1.5px solid var(--gold); background: var(--midnight); cursor: zoom-in; position: relative; }
+    .card-16-9 img { width: 100%; height: 100%; object-fit: cover; object-position: center; display: block; }
+    .card-4-3 { flex: 0 0 84%; max-width: 360px; aspect-ratio: 4/3; border-radius: var(--radius); overflow: hidden; scroll-snap-align: start; border: 1.5px solid var(--gold); background: var(--midnight); cursor: zoom-in; display: flex; align-items: center; justify-content: center; position: relative; }
+    .card-4-3 img { width: 100%; height: 100%; object-fit: contain; display: block; }
+
+    .slider-nav { display: flex; justify-content: center; gap: 10px; margin-top: 10px; }
+    .arrow-btn { width: 38px; height: 38px; border-radius: 50%; border: 1px solid var(--border); background: var(--navy-2); color: var(--gold); font-size: 1.2rem; cursor: pointer; }
+
+    .facilities-box { background: linear-gradient(145deg, var(--navy-2), var(--navy)); border-radius: var(--radius); padding: 16px; border: 1px solid var(--border); border-left: 4px solid var(--gold); display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 9px; }
+    .fac-item { background: rgba(4,12,31,0.72); border: 1px solid rgba(56,189,248,0.25); border-radius: 10px; padding: 10px 13px; display: flex; align-items: center; gap: 9px; }
+    .fac-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--gold); flex-shrink: 0; }
+    .fac-text { font-size: 0.9rem; font-weight: 600; transition: opacity 0.35s ease; }
+    .fac-text.fade { opacity: 0; }
+
+    .card-panel { background: linear-gradient(145deg, var(--navy-2), var(--navy)); border: 1px solid var(--border); border-radius: var(--radius); padding: 18px; }
+    .controls { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 14px; }
+    select, input { min-height: 40px; padding: 8px 12px; border-radius: 8px; border: 1px solid rgba(148,163,184,0.35); font-size: 0.88rem; color: var(--white); background: #030712; font-family: inherit; }
+    input[type="search"] { flex: 1; min-width: 170px; }
+    .table-wrap { overflow-x: auto; max-height: 460px; border-radius: 10px; border: 1px solid rgba(255,255,255,0.08); }
+    table { width: 100%; border-collapse: collapse; font-size: 0.88rem; }
+    th, td { padding: 10px 12px; text-align: left; border-bottom: 1px solid rgba(255,255,255,0.08); }
+    th { background: rgba(29,78,216,0.38); color: var(--gold); position: sticky; top: 0; }
+    tr.topper-row { background: rgba(250,204,21,0.14); font-weight: 700; color: var(--gold); }
+    .rank-badge { display: inline-block; padding: 2px 9px; border-radius: 999px; font-size: 0.76rem; font-weight: 700; background: rgba(56,189,248,0.2); color: var(--cyan); }
+    tr.topper-row .rank-badge { background: var(--gold); color: #030712; }
+
+    .test-list { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px; }
+    .test-card { background: rgba(4,12,31,0.8); border: 1px solid rgba(56,189,248,0.25); border-radius: 12px; padding: 14px; }
+    .test-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 8px; font-size: 0.9rem; }
+    .bar-bg { width: 100%; height: 8px; background: rgba(255,255,255,0.12); border-radius: 999px; overflow: hidden; }
+    .bar-fill { height: 100%; background: linear-gradient(90deg, var(--blue), var(--cyan)); }
+
+    .btn { display: inline-flex; align-items: center; justify-content: center; gap: 7px; min-height: 38px; padding: 8px 15px; border-radius: 9px; font-weight: 700; font-size: 0.84rem; text-decoration: none; border: none; cursor: pointer; font-family: inherit; }
+    .btn-call { background: linear-gradient(90deg, var(--amber), var(--gold)); color: #030712; }
+    .btn-wa { background: var(--green); color: var(--white); }
+    .btn-navy { background: var(--midnight); color: var(--white); border: 1px solid var(--border); }
+    .btn-danger { background: #b91c1c; color: var(--white); padding: 6px 10px; min-height: 32px; }
+
+    footer { background: #030712; color: var(--white); padding: 30px 4%; border-top: 1px solid var(--border); text-align: center; }
+    .footer-links { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin-top: 14px; }
+    .footer-btn { display: inline-flex; align-items: center; gap: 7px; padding: 9px 16px; border-radius: 999px; text-decoration: none; font-weight: 600; font-size: 0.85rem; color: var(--white); background: var(--navy-2); border: 1px solid var(--border); }
+    .footer-btn.wa { background: var(--green); border-color: var(--green); }
+    .footer-btn.yt { background: #dc2626; border-color: #dc2626; }
+    .footer-btn.fb { background: #1d4ed8; border-color: #1d4ed8; }
+    .footer-btn.ig { background: #c026d3; border-color: #c026d3; }
+    .footer-location { display: inline-flex; align-items: center; justify-content: center; gap: 6px; margin-top: 14px; color: var(--gold); font-weight: 600; font-size: 0.9rem; }
+
+    .modal-bg { position: fixed; inset: 0; background: rgba(2,5,12,0.88); z-index: 2500; display: none; align-items: center; justify-content: center; padding: 14px; }
+    .modal-bg.open { display: flex; }
+    .modal-card { width: min(820px, 100%); max-height: 88vh; overflow-y: auto; background: var(--navy); color: var(--white); border-radius: 16px; padding: 20px; border: 1.5px solid var(--gold); }
+    .form-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 9px; margin-bottom: 10px; }
+    .chip { display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 8px 12px; background: var(--midnight); border: 1px solid rgba(255,255,255,0.1); border-radius: 8px; margin-bottom: 7px; font-size: 0.84rem; }
+
+    .lightbox { position: fixed; inset: 0; background: rgba(2,5,12,0.96); z-index: 3000; display: none; align-items: center; justify-content: center; padding: 18px; cursor: zoom-out; }
+    .lightbox.open { display: flex; }
+    .lightbox img { max-width: 94vw; max-height: 86vh; object-fit: contain; border-radius: 12px; border: 2px solid var(--gold); }
+
+    @media (max-width: 880px) {
+      nav { display: none; }
+      .menu-btn { display: grid; }
+      .brand-name { font-size: 0.9rem; }
+      .brand-logo { height: 42px; max-width: 120px; }
+    }
+  </style>
+</head>
+<body>
+
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <symbol id="ic-pin" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21s7-6.2 7-12a7 7 0 1 0-14 0c0 5.8 7 12 7 12Z"/><circle cx="12" cy="9" r="2.5"/></symbol>
+    <symbol id="ic-phone" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.6a2 2 0 0 1-.4 2.1L8.1 9.7a16 16 0 0 0 6.2 6.2l1.3-1.3a2 2 0 0 1 2.1-.4c.8.3 1.7.6 2.6.7a2 2 0 0 1 1.7 2Z"/></symbol>
+    <symbol id="ic-wa" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 11.5a8.5 8.5 0 0 1-12.7 7.4L3 20.5l1.7-5.1A8.5 8.5 0 1 1 21 11.5Z"/></symbol>
+  </svg>
+
+  <header>
+    <a href="#top" class="brand">
+      <img id="logoImg" class="brand-logo" src="./logo.png" alt="Oxford Coaching Centre Logo" />
+      <div>
+        <span class="brand-name">OXFORD COACHING CENTRE</span>
+        <small>Sahebganj, Bhagalpur</small>
+      </div>
+    </a>
+    <nav>
+      <a href="#classroom">Digital Class</a>
+      <a href="#facilities">Facilities</a>
+      <a href="#notices">Notice Board</a>
+      <a href="#student-series">Test</a>
+      <a href="#board-result">Board Result</a>
+      <a href="#test-result">Test Result</a>
+      <a href="#contact-footer">Contact</a>
+    </nav>
+    <div class="header-right">
+      <button class="icon-btn" id="dotBtn" aria-label="Admin menu">⋮</button>
+      <div class="three-dot-menu" id="dotMenu">
+        <button onclick="openAdminGate()">Admin Panel</button>
+        <button onclick="resetLocalData()">Reset Local Data</button>
+        <button onclick="exportBackup()">Export JSON</button>
+      </div>
+      <button class="icon-btn menu-btn" id="mobileMenuBtn" aria-label="Menu">☰</button>
+    </div>
+  </header>
+
+  <div class="mobile-nav" id="mobileNav">
+    <a href="#classroom">Digital Class</a>
+    <a href="#facilities">Facilities</a>
+    <a href="#notices">Notice Board</a>
+    <a href="#student-series">Test</a>
+    <a href="#board-result">Board Result</a>
+    <a href="#test-result">Test Result</a>
+    <a href="#contact-footer">Call, WhatsApp &amp; Location</a>
+  </div>
+
+  <div class="hero-wrap" id="top">
+    <div class="canvas" id="stage">
+      <div class="noise-grid"></div>
+      <div class="halo"></div>
+      <div class="gloss"></div>
+      <div class="content">
+        <div class="main-title-wrap">
+          <h1 class="main-title">OXFORD COACHING <span class="line-2">CENTRE</span></h1>
+        </div>
+        <div class="divider"></div>
+        <div class="sub-location">SAHEBGANJ <span>•</span> BHAGALPUR</div>
+        <div class="badge-row">
+          <div class="class-pill">CLASS 9TH - 12TH</div>
+          <div class="admission-pill"><span class="live-dot"></span>ADMISSION START</div>
+        </div>
+        <div class="phone-badge">📞 8271018772</div>
+      </div>
+      <div class="hero-img">
+        <img id="heroSirImg" src="./sir.png" alt="R K Rana Sir" onerror="this.style.opacity=0.25" />
+        <div class="sir-badge"><div class="sir-badge-text">BY <span>RK RANA SIR</span></div></div>
+      </div>
+      <div class="bottom-strip"></div>
+      <button class="replay" onclick="replay()">Replay</button>
+    </div>
+  </div>
+
+  <section id="classroom">
+    <div class="sec-head"><h2 class="sec-title">Digital Classroom (1–6)</h2></div>
+    <div class="track" id="classroomTrack"></div>
+    <div class="slider-nav">
+      <button class="arrow-btn" onclick="slideTrack('classroomTrack', -1)">‹</button>
+      <button class="arrow-btn" onclick="slideTrack('classroomTrack', 1)">›</button>
+    </div>
+  </section>
+
+  <section id="facilities">
+    <div class="sec-head"><h2 class="sec-title">Facilities</h2></div>
+    <div class="facilities-box" id="facilitiesBox"></div>
+  </section>
+
+  <section id="notices">
+    <div class="sec-head"><h2 class="sec-title">Notice Board (1–3)</h2></div>
+    <div class="track" id="noticeTrack"></div>
+    <div class="slider-nav">
+      <button class="arrow-btn" onclick="slideTrack('noticeTrack', -1)">‹</button>
+      <button class="arrow-btn" onclick="slideTrack('noticeTrack', 1)">›</button>
+    </div>
+  </section>
+
+  <section id="student-series">
+    <div class="sec-head"><h2 class="sec-title">Test (1–3)</h2></div>
+    <div class="track" id="studentSeriesTrack"></div>
+  </section>
+
+  <section id="board-result">
+    <div class="sec-head"><h2 class="sec-title">Board Result</h2></div>
+    <div class="card-panel">
+      <div class="controls">
+        <select id="boardYearSelect"></select>
+        <input type="search" id="boardSearch" placeholder="Search student name..." />
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Rank</th><th>Student Name</th><th>Marks</th><th>Note</th></tr></thead>
+          <tbody id="boardBody"></tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section id="test-result">
+    <div class="sec-head">
+      <h2 class="sec-title">Test Result</h2>
+      <div class="controls" style="margin:0;">
+        <button class="btn btn-navy" id="btnClass9" onclick="setTestClass('9')">Class 9</button>
+        <button class="btn btn-call" id="btnClass10" onclick="setTestClass('10')">Class 10</button>
+      </div>
+    </div>
+    <div class="card-panel"><div class="test-list" id="testList"></div></div>
+  </section>
+
+  <footer id="contact-footer">
+    <strong style="color:var(--gold);">OXFORD COACHING CENTRE</strong> • RK Rana Sir
+    <div class="footer-links" id="footerLinks"></div>
+    <p class="footer-location" id="footerLocation"></p>
+  </footer>
+
+  <div class="modal-bg" id="adminModal">
+    <div class="modal-card">
+      <div class="sec-head">
+        <h3 style="color:var(--gold);">Admin Panel</h3>
+        <button class="btn btn-navy" onclick="closeAdmin()">Close</button>
+      </div>
+      <div id="adminGate">
+        <div class="controls">
+          <input type="password" id="adminPassInput" placeholder="Enter Admin Password (default: oxford123)" />
+          <button class="btn btn-call" onclick="unlockAdmin()">Unlock</button>
+        </div>
+      </div>
+      <div id="adminWorkspace" style="display:none;">
+        <div class="controls">
+          <button class="btn btn-navy" onclick="switchAdminTab('board')">Board Result</button>
+          <button class="btn btn-navy" onclick="switchAdminTab('tests')">Test Result</button>
+          <button class="btn btn-navy" onclick="switchAdminTab('media')">Media &amp; Links</button>
+          <button class="btn btn-wa" onclick="exportBackup()">JSON Export</button>
+          <label class="btn btn-call">JSON Import <input type="file" accept=".json" hidden onchange="importBackup(event)" /></label>
+        </div>
+        <div id="adminBody"></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="lightbox" id="lightbox" onclick="closeLightbox()">
+    <img id="lightboxImg" src="" alt="Preview" />
+  </div>
+
+  <script>
+    const KEY = 'oxford_combo_v3';
+
+    function replay() {
+      const stage = document.getElementById('stage');
+      const clone = stage.cloneNode(true);
+      stage.parentNode.replaceChild(clone, stage);
+    }
+
+    function cloneData(obj) { return JSON.parse(JSON.stringify(obj)); }
+
+    function toLocalSrc(val, fallback) {
+      const s = String(val || '').trim();
+      if (!s) return fallback;
+      if (/^(https?:\/\/|data:|blob:)/i.test(s)) return s;
+      return s.startsWith('./') ? s : './' + s;
+    }
+
+    function svgPlaceholder(label) {
+      const svg = '<svg xmlns="http://www.w3.org/2000/svg" width="600" height="450" viewBox="0 0 600 450"><rect width="600" height="450" fill="#040c1f"/><rect x="18" y="18" width="564" height="414" rx="16" fill="none" stroke="#facc15" stroke-width="4"/><text x="300" y="210" text-anchor="middle" fill="#facc15" font-family="sans-serif" font-size="34" font-weight="700">' + label + '</text><text x="300" y="255" text-anchor="middle" fill="#f8fafc" font-family="sans-serif" font-size="18">OXFORD COACHING CENTRE</text></svg>';
+      return 'data:image/svg+xml;charset=UTF-8,' + encodeURIComponent(svg);
+    }
+
+    const initialData = {
+      adminPass: 'oxford123',
+      branding: {
+        logo: './logo.png',
+        sir: './sir.png'
+      },
+      classroom169: [
+        { label: 'Class 1', src: './Class 1.png' },
+        { label: 'Class 2', src: './Class 2.jpg' },
+        { label: 'Class 3', src: './Class 3.jpg' },
+        { label: 'Class 4', src: './Class 4.jpg' },
+        { label: 'Class 5', src: './Class 5.jpg' },
+        { label: 'Class 6', src: './Class 6.jpg' }
+      ],
+      notices43: [
+        { label: 'Notice 1', src: './Notice 1.jpg' },
+        { label: 'Notice 2', src: './Notice 2.jpg' },
+        { label: 'Notice 3', src: './Notice 3.jpg' }
+      ],
+      studentSeries43: [
+        { label: 'Test 1', src: './Test 1.jpg' },
+        { label: 'Test 2', src: './Test 2.jpg' },
+        { label: 'Test 3', src: './Test 3.jpg' }
+      ],
+      boardResults: {
+        '2025-26': [
+          { rank: 1, name: 'Ratiram', marks: 462, max: 500, note: 'Topper' },
+          { rank: 2, name: 'Sona', marks: 455, max: 500, note: '400+' },
+          { rank: 3, name: 'Devraj', marks: 451, max: 500, note: '400+' },
+          { rank: 4, name: 'Harsh', marks: 450, max: 500, note: '400+' },
+          { rank: 4, name: 'Reshmi', marks: 450, max: 500, note: '400+' },
+          { rank: 6, name: 'Suhani', marks: 439, max: 500, note: '400+' },
+          { rank: 6, name: 'Ragini', marks: 439, max: 500, note: '400+' },
+          { rank: 8, name: 'Gaurav', marks: 438, max: 500, note: '400+' },
+          { rank: 9, name: 'Prathma Pincy', marks: 436, max: 500, note: '400+' },
+          { rank: 10, name: 'Khushi Kumari', marks: 423, max: 500, note: '400+' },
+          { rank: 11, name: 'Sonu Kumar', marks: 409, max: 500, note: '400+' },
+          { rank: 12, name: 'Monika Kumari', marks: 408, max: 500, note: '400+' },
+          { rank: 13, name: 'Khushi Kumari', marks: 402, max: 500, note: '400+' }
+        ]
+      },
+      testResults: {
+        '10': [{ rank: 1, label: 'Test 1 — Science', pct: 90 }],
+        '9': [{ rank: 1, label: 'Test 1 — Foundation', pct: 84 }]
+      },
+      contact: {
+        phone: '8271018772',
+        whatsapp: 'https://wa.me/918271018772',
+        location: 'Sahebganj, Bhagalpur, Bihar',
+        mapsUrl: 'https://maps.app.goo.gl/a9fQ6xEqsjHo9cxP7',
+        instagram: 'https://instagram.com/',
+        youtube: 'https://youtube.com/@oxfordonlineclasses?si=eB7dZCv7jTsD17Tg',
+        facebook: 'https://facebook.com/'
+      }
+    };
+
+    let data = loadData(), testClass = '10', adminTab = 'board', facHindi = false;
+
+    function loadData() {
+      try {
+        const raw = localStorage.getItem(KEY);
+        return raw ? Object.assign(cloneData(initialData), JSON.parse(raw)) : cloneData(initialData);
+      } catch (e) { return cloneData(initialData); }
+    }
+    function saveData() { localStorage.setItem(KEY, JSON.stringify(data)); renderAll(); }
+    function resetLocalData() { localStorage.removeItem(KEY); data = cloneData(initialData); renderAll(); }
+
+    const facilities = [
+      ['90 Days Fee Return Guarantee*', '90 दिन फीस वापसी गारंटी*'],
+      ['Special Classes for Weak Students', 'कमजोर छात्रों के लिए विशेष कक्षाएं'],
+      ['15 Days Free Demo Classes', '15 दिन नि:शुल्क डेमो क्लास'],
+      ['55+ Practice Tests', '55+ प्रैक्टिस टेस्ट'],
+      ['30+ Board Special Final Tests', '30+ बोर्ड स्पेशल फाइनल टेस्ट'],
+      ['Daily Practice Questions', 'दैनिक अभ्यास प्रश्न'],
+      ['Weekly Test Series', 'साप्ताहिक टेस्ट सीरीज'],
+      ['Extra Doubt Classes', 'अतिरिक्त डाउट क्लास'],
+      ['Free Study Materials', 'नि:शुल्क स्टडी मटेरियल'],
+      ['Chapter-wise Revision', 'अध्यायवार रिवीजन'],
+      ['Personal Attention to Every Student', 'हर छात्र पर व्यक्तिगत ध्यान'],
+      ['Regular Performance Monitoring', 'नियमित प्रदर्शन निगरानी'],
+      ['Parent-Teacher Communication', 'अभिभावक-शिक्षक संवाद'],
+      ['Board Exam Special Preparation', 'बोर्ड परीक्षा विशेष तैयारी']
+    ];
+
+    function renderFacilities() {
+      document.getElementById('facilitiesBox').innerHTML = facilities.map(function (pair) {
+        return '<div class="fac-item"><span class="fac-dot"></span><div class="fac-text">' + (facHindi ? pair[1] : pair[0]) + '</div></div>';
+      }).join('');
+    }
+    renderFacilities();
+    setInterval(function () {
+      document.querySelectorAll('.fac-text').forEach(function (el) { el.classList.add('fade'); });
+      setTimeout(function () { facHindi = !facHindi; renderFacilities(); }, 300);
+    }, 5000);
+
+    function renderTrack(trackId, items, ratioClass, clickable) {
+      const el = document.getElementById(trackId);
+      el.innerHTML = items.map(function (item) {
+        const label = item.label || 'Photo';
+        const src = toLocalSrc(item.src, './logo.png');
+        const fb = svgPlaceholder(label);
+        const clickAttr = clickable ? 'onclick="openLightbox(this.querySelector(\'img\').src)"' : '';
+        return '<div class="' + ratioClass + '" ' + clickAttr + '><img src="' + src + '" alt="' + label + '" loading="lazy" onerror="this.onerror=null;this.src=\'' + fb + '\'" /></div>';
+      }).join('');
+    }
+
+    function renderAll() {
+      const logoEl = document.getElementById('logoImg');
+      logoEl.src = toLocalSrc(data.branding.logo, './logo.png');
+      logoEl.onerror = function () { logoEl.onerror = null; logoEl.src = svgPlaceholder('OX'); };
+
+      const sirEl = document.getElementById('heroSirImg');
+      sirEl.src = toLocalSrc(data.branding.sir, './sir.png');
+      sirEl.onerror = function () { sirEl.style.opacity = 0.25; };
+
+      renderTrack('classroomTrack', data.classroom169, 'card-16-9', true);
+      renderTrack('noticeTrack', data.notices43, 'card-4-3', true);
+      renderTrack('studentSeriesTrack', data.studentSeries43, 'card-4-3', true);
+
+      const years = Object.keys(data.boardResults).sort().reverse();
+      const sel = document.getElementById('boardYearSelect');
+      const cur = sel.value || years[0];
+      sel.innerHTML = years.map(function (y) { return '<option value="' + y + '">' + y + '</option>'; }).join('');
+      sel.value = years.indexOf(cur) !== -1 ? cur : years[0];
+      renderBoardTable();
+      renderTestResults();
+
+      const c = data.contact;
+      document.getElementById('footerLinks').innerHTML =
+        '<a class="footer-btn" href="tel:' + c.phone + '"><svg class="svg-icon"><use href="#ic-phone"/></svg> Call ' + c.phone + '</a>' +
+        '<a class="footer-btn wa" href="' + c.whatsapp + '" target="_blank" rel="noopener"><svg class="svg-icon"><use href="#ic-wa"/></svg> WhatsApp</a>' +
+        '<a class="footer-btn ig" href="' + c.instagram + '" target="_blank" rel="noopener">Instagram</a>' +
+        '<a class="footer-btn yt" href="' + c.youtube + '" target="_blank" rel="noopener">YouTube</a>' +
+        '<a class="footer-btn fb" href="' + c.facebook + '" target="_blank" rel="noopener">Facebook</a>';
+      document.getElementById('footerLocation').innerHTML =
+        '<a href="' + c.mapsUrl + '" target="_blank" rel="noopener" style="color:inherit;text-decoration:none;display:inline-flex;align-items:center;gap:6px;"><svg class="svg-icon"><use href="#ic-pin"/></svg> ' + c.location + '</a>';
+    }
+
+    function renderBoardTable() {
+      const yr = document.getElementById('boardYearSelect').value;
+      const q = document.getElementById('boardSearch').value.trim().toLowerCase();
+      const rows = (data.boardResults[yr] || []).filter(function (r) { return r.name.toLowerCase().indexOf(q) !== -1; }).sort(function (a, b) { return a.rank - b.rank; });
+      document.getElementById('boardBody').innerHTML = rows.length
+        ? rows.map(function (r) { return '<tr class="' + (r.rank === 1 ? 'topper-row' : '') + '"><td><span class="rank-badge">#' + r.rank + '</span></td><td>' + r.name + '</td><td>' + r.marks + '/' + (r.max || 500) + '</td><td>' + (r.note || '') + '</td></tr>'; }).join('')
+        : '<tr><td colspan="4">No records</td></tr>';
+    }
+
+    function setTestClass(cls) {
+      testClass = cls;
+      document.getElementById('btnClass9').className = cls === '9' ? 'btn btn-call' : 'btn btn-navy';
+      document.getElementById('btnClass10').className = cls === '10' ? 'btn btn-call' : 'btn btn-navy';
+      renderTestResults();
+    }
+
+    function renderTestResults() {
+      const list = data.testResults[testClass] || [];
+      document.getElementById('testList').innerHTML = list.length
+        ? list.map(function (t) { return '<div class="test-card"><div class="test-head"><strong>' + t.label + '</strong><span class="rank-badge">#' + t.rank + '</span></div><div class="bar-bg"><div class="bar-fill" style="width:' + t.pct + '%"></div></div><small style="color:var(--muted);">' + t.pct + '%</small></div>'; }).join('')
+        : '<p style="color:var(--muted);">No test records for Class ' + testClass + '.</p>';
+    }
+
+    document.getElementById('boardYearSelect').onchange = renderBoardTable;
+    document.getElementById('boardSearch').oninput = renderBoardTable;
+
+    function slideTrack(id, dir) { document.getElementById(id).scrollBy({ left: dir * 380, behavior: 'smooth' }); }
+    function openLightbox(src) { document.getElementById('lightboxImg').src = src; document.getElementById('lightbox').classList.add('open'); }
+    function closeLightbox() { document.getElementById('lightbox').classList.remove('open'); }
+
+    const dotBtn = document.getElementById('dotBtn'), dotMenu = document.getElementById('dotMenu');
+    dotBtn.onclick = function (e) { e.stopPropagation(); dotMenu.classList.toggle('open'); };
+    document.addEventListener('click', function () { dotMenu.classList.remove('open'); });
+    const mobileNav = document.getElementById('mobileNav');
+    document.getElementById('mobileMenuBtn').onclick = function () { mobileNav.classList.toggle('open'); };
+    mobileNav.querySelectorAll('a').forEach(function (a) { a.onclick = function () { mobileNav.classList.remove('open'); }; });
+
+    function openAdminGate() { document.getElementById('adminModal').classList.add('open'); document.getElementById('adminGate').style.display = 'block'; document.getElementById('adminWorkspace').style.display = 'none'; }
+    function closeAdmin() { document.getElementById('adminModal').classList.remove('open'); }
+    function unlockAdmin() {
+      if (document.getElementById('adminPassInput').value === data.adminPass) {
+        document.getElementById('adminGate').style.display = 'none'; document.getElementById('adminWorkspace').style.display = 'block'; renderAdminBody();
+      } else alert('Wrong password');
+    }
+    function switchAdminTab(tab) { adminTab = tab; renderAdminBody(); }
+
+    function renderAdminBody() {
+      const b = document.getElementById('adminBody');
+      if (adminTab === 'board') {
+        const yrs = Object.keys(data.boardResults).sort().reverse();
+        b.innerHTML = '<div class="form-row"><input id="aYear" value="' + (yrs[0] || '2025-26') + '" placeholder="Year" /><input id="aRank" type="number" placeholder="Rank" /><input id="aName" placeholder="Student Name" /><input id="aMarks" type="number" placeholder="Marks" /><input id="aNote" placeholder="Note" /></div><button class="btn btn-call" onclick="addBoard()">Save Board Row</button><div style="margin-top:12px;">' + yrs.map(function (y) { return (data.boardResults[y] || []).map(function (r, i) { return '<div class="chip"><span>' + y + ' • #' + r.rank + ' ' + r.name + ' (' + r.marks + ')</span><button class="btn btn-danger" onclick="delBoard(\'' + y + '\',' + i + ')">Del</button></div>'; }).join(''); }).join('') + '</div>';
+      } else if (adminTab === 'tests') {
+        b.innerHTML = '<div class="form-row"><select id="aTCls"><option value="10">Class 10</option><option value="9">Class 9</option></select><input id="aTRank" type="number" placeholder="Rank" /><input id="aTLabel" placeholder="Test Label" /><input id="aTPct" type="number" placeholder="%" /></div><button class="btn btn-call" onclick="addTest()">Save Test Result</button>';
+      } else {
+        b.innerHTML =
+          '<div class="form-row"><input id="aLogo" value="' + data.branding.logo + '" placeholder="Logo local file" /><input id="aSir" value="' + data.branding.sir + '" placeholder="Sir local file" /><input id="aPhone" value="' + data.contact.phone + '" placeholder="Phone" /><input id="aWa" value="' + data.contact.whatsapp + '" placeholder="WhatsApp URL" /><input id="aIg" value="' + data.contact.instagram + '" placeholder="Instagram URL" /><input id="aYt" value="' + data.contact.youtube + '" placeholder="YouTube URL" /><input id="aLoc" value="' + data.contact.location + '" placeholder="Location" /><input id="aMap" value="' + data.contact.mapsUrl + '" placeholder="Map URL" /></div>' +
+          '<button class="btn btn-call" onclick="saveMedia()">Save</button>';
+      }
+    }
+    function addBoard() {
+      const y = document.getElementById('aYear').value.trim() || '2025-26';
+      data.boardResults[y] = data.boardResults[y] || [];
+      data.boardResults[y].push({ rank: Number(document.getElementById('aRank').value || 1), name: document.getElementById('aName').value.trim(), marks: Number(document.getElementById('aMarks').value || 0), max: 500, note: document.getElementById('aNote').value.trim() });
+      saveData(); renderAdminBody();
+    }
+    function delBoard(y, i) { data.boardResults[y].splice(i, 1); saveData(); renderAdminBody(); }
+    function addTest() {
+      const c = document.getElementById('aTCls').value;
+      data.testResults[c] = data.testResults[c] || [];
+      data.testResults[c].push({ rank: Number(document.getElementById('aTRank').value || 1), label: document.getElementById('aTLabel').value.trim() || 'Test', pct: Number(document.getElementById('aTPct').value || 0) });
+      saveData(); renderAdminBody();
+    }
+    function saveMedia() {
+      data.branding.logo = document.getElementById('aLogo').value.trim() || data.branding.logo;
+      data.branding.sir = document.getElementById('aSir').value.trim() || data.branding.sir;
+      data.contact.phone = document.getElementById('aPhone').value.trim() || data.contact.phone;
+      data.contact.whatsapp = document.getElementById('aWa').value.trim() || data.contact.whatsapp;
+      data.contact.instagram = document.getElementById('aIg').value.trim() || data.contact.instagram;
+      data.contact.youtube = document.getElementById('aYt').value.trim() || data.contact.youtube;
+      data.contact.location = document.getElementById('aLoc').value.trim() || data.contact.location;
+      data.contact.mapsUrl = document.getElementById('aMap').value.trim() || data.contact.mapsUrl;
+      saveData(); renderAdminBody();
+    }
+    function exportBackup() { const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' })); a.download = 'oxford-coaching-combo.json'; a.click(); }
+    function importBackup(e) { const f = e.target.files[0]; if (!f) return; const r = new FileReader(); r.onload = function () { try { data = Object.assign(cloneData(initialData), JSON.parse(r.result)); saveData(); renderAdminBody(); } catch (err) { alert('Invalid JSON'); } }; r.readAsText(f); }
+
+    renderAll();
+  </script>
+</body>
+</html>
